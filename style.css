@@ -259,38 +259,17 @@ body { font-family: 'Poppins', sans-serif; background: var(--light); color: var(
         display: block; /* Reveals burger icon */
     }
 
-    /* Convert links block to sliding side drawer layout */
-    .nav-links {
-        position: fixed;
-        top: 0;
-        right: -100%; /* Hides menu off-screen right */
-        width: 75%;
-        max-width: 300px;
-        height: 100vh;
-        background: rgba(26, 26, 26, 0.98); 
-        backdrop-filter: blur(15px);
-        -webkit-backdrop-filter: blur(15px);
-        box-shadow: -10px 0 30px rgba(0, 0, 0, 0.2);
-        flex-direction: column;
-        justify-content: flex-start;
-        align-items: flex-start;
-        padding: 100px 30px 40px;
-        gap: 25px;
-        transition: right 0.4s cubic-bezier(0.16, 1, 0.3, 1);
-    }
-
-    .nav-links.active {
-        right: 0;
-    }
-
-    .nav-link-item {
-        color: white;
+    /* CRITICAL FIX: Overrides the scroll triggers and forces text visibility */
+    .nav-links .nav-link-item,
+    .navbar.scrolled .nav-links .nav-link-item {
+        color: #ffffff !important; /* Guarantees crisp white readable text links */
         font-size: 16px;
         width: 100%;
-        padding-bottom: 8px;
-        border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        padding-bottom: 12px;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        display: block !important;
     }
-
+    
     .nav-actions {
         flex-direction: column;
         align-items: flex-start;
@@ -298,20 +277,26 @@ body { font-family: 'Poppins', sans-serif; background: var(--light); color: var(
         width: 100%;
         margin-top: 10px;
     }
-
-    .contact-btn {
-        width: 100%;
-        justify-content: center;
-        padding: 12px;
+    
+    .contact-btn { 
+        width: 100%; 
+        justify-content: center; 
+        padding: 12px; 
     }
-
-    .fssai-nav-badge {
-        align-items: flex-start;
-        margin-left: 5px;
+    
+    .fssai-nav-badge { 
+        align-items: flex-start; 
+        margin-left: 5px; 
     }
-
-    .fssai-nav-logo { height: 24px; }
-    .fssai-nav-no { display: block; color: rgba(255, 255, 255, 0.6); }
+    
+    .fssai-nav-logo { 
+        height: 24px; 
+    }
+    
+    .fssai-nav-no { 
+        display: block !important; 
+        color: rgba(255, 255, 255, 0.6) !important; 
+    }
 }
 
 @media (max-width: 768px) {
@@ -326,4 +311,5 @@ body { font-family: 'Poppins', sans-serif; background: var(--light); color: var(
 @media (max-width: 480px) {
     .brand-logo { height: 55px; }
     .navbar.scrolled .brand-logo { height: 45px; }
+}
 }
